@@ -1,5 +1,6 @@
 """Local web app:  python app.py  then open http://127.0.0.1:8000"""
 import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -36,5 +37,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("Open http://127.0.0.1:8000")
-    ThreadingHTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", 8000))
+    print(f"Open http://127.0.0.1:{port}")
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
