@@ -1,18 +1,30 @@
 """Preprocessing and prediction. Training and the app share clean()."""
 import re
 from pathlib import Path
-
 import joblib
 
 THRESHOLD = 0.50  # below this, ask for human review
 SENTIMENT = {"joy": "Positive", "love": "Positive", "sadness": "Negative",
              "anger": "Negative", "fear": "Negative", "surprise": "Unclear"}
+
 CONTRACTIONS = {
-    "dont": "do not", "doesnt": "does not", "didnt": "did not", "isnt": "is not",
-    "arent": "are not", "wasnt": "was not", "werent": "were not", "cant": "can not",
-    "cannot": "can not", "couldnt": "could not", "wont": "will not", "wouldnt": "would not",
-    "shouldnt": "should not", "havent": "have not", "hasnt": "has not", "aint": "is not",
-}
+    "dont": "do not", 
+    "doesnt": "does not",
+    "didnt": "did not",
+    "isnt": "is not",
+    "arent": "are not",
+    "wasnt": "was not",
+    "werent": "were not",
+    "cant": "can not",
+    "cannot": "can not",
+    "couldnt": "could not",
+    "wont": "will not",
+    "wouldnt": "would not",
+    "shouldnt": "should not",
+    "havent": "have not",
+    "hasnt": "has not",
+    "aint": "is not"}
+
 NEGATORS = {"not", "no", "never"}
 FILLERS = {"very", "so", "really", "too", "that", "a", "an", "the", "feel", "feeling", "at", "all"}
 
